@@ -1,0 +1,59 @@
+name: icon-theme-whitesur
+build-base: core24
+base: bare
+adopt-info: icon-theme-whitesur
+platforms:
+  all:
+    build-on: [amd64]
+    build-for: [all]
+summary: WhiteSur icon theme
+description: |
+  A Snap that allows you to use WhiteSur icon themes in Snap apps
+grade: stable
+confinement: strict
+compression: lzo
+
+slots:
+  icon-themes:
+    interface: content
+    source:
+      read:
+        - $SNAP/share/icons/WhiteSur
+        - $SNAP/share/icons/WhiteSur-dark
+        - $SNAP/share/icons/WhiteSur-green
+        - $SNAP/share/icons/WhiteSur-green-dark
+        - $SNAP/share/icons/WhiteSur-green-light
+        - $SNAP/share/icons/WhiteSur-grey
+        - $SNAP/share/icons/WhiteSur-grey-dark
+        - $SNAP/share/icons/WhiteSur-grey-light
+        - $SNAP/share/icons/WhiteSur-light
+        - $SNAP/share/icons/WhiteSur-nord
+        - $SNAP/share/icons/WhiteSur-nord-dark
+        - $SNAP/share/icons/WhiteSur-nord-light
+        - $SNAP/share/icons/WhiteSur-orange
+        - $SNAP/share/icons/WhiteSur-orange-dark
+        - $SNAP/share/icons/WhiteSur-orange-light
+        - $SNAP/share/icons/WhiteSur-pink
+        - $SNAP/share/icons/WhiteSur-pink-dark
+        - $SNAP/share/icons/WhiteSur-pink-light
+        - $SNAP/share/icons/WhiteSur-purple
+        - $SNAP/share/icons/WhiteSur-purple-dark
+        - $SNAP/share/icons/WhiteSur-purple-light
+        - $SNAP/share/icons/WhiteSur-red
+        - $SNAP/share/icons/WhiteSur-red-dark
+        - $SNAP/share/icons/WhiteSur-red-light
+        - $SNAP/share/icons/WhiteSur-yellow
+        - $SNAP/share/icons/WhiteSur-yellow-dark
+        - $SNAP/share/icons/WhiteSur-yellow-light
+
+parts:
+  icon-theme-whitesur:
+    plugin: nil
+    source: https://github.com/vinceliuice/WhiteSur-icon-theme.git
+    build-packages: [libgtk-3-bin]
+    override-build: |
+      mkdir -p $CRAFT_PART_INSTALL/share/icons
+      ./install.sh --theme all --dest $CRAFT_PART_INSTALL/share/icons
+      craftctl set version=$(date +%Y-%m-%d)
+    prime:
+      - share/icons
